@@ -1,2 +1,17 @@
-.vercel
+# dependencies
+node_modules/
+
+# build output
+dist/
+build/
+
+# vercel
+.vercel/
+
+# env — NEVER commit real secrets
 .env*
+!.env.example
+
+# os / editor
+.DS_Store
+*.log
