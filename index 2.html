@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e293b" />
+  <title>Schedule</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📅</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header__inner">
+      <h1 class="app-title">📅 Schedule</h1>
+      <span id="today-label" class="today-label"></span>
+    </div>
+  </header>
+
+  <div id="config-banner" class="config-banner hidden">
+    Supabase not configured. Set <code>window.SUPABASE_URL</code>/<code>window.SUPABASE_KEY</code> or pass
+    <code>?url=...&amp;key=...</code> in the URL. Running in demo mode.
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab is-active" data-view="today" role="tab" aria-selected="true">Today</button>
+    <button class="tab" data-view="tasks" role="tab" aria-selected="false">Tasks</button>
+  </nav>
+
+  <main class="content">
+    <section id="view-today" class="view is-active">
+      <div class="view__head">
+        <h2 class="view__title">Today's classes</h2>
+        <button class="btn btn--primary btn--sm" data-open-form="timetable">+ Add class</button>
+      </div>
+      <div id="timetable-list" class="list"></div>
+    </section>
+
+    <section id="view-tasks" class="view">
+      <div class="view__head">
+        <h2 class="view__title">Pending tasks</h2>
+        <button class="btn btn--primary btn--sm" data-open-form="task">+ Add task</button>
+      </div>
+      <div id="task-list" class="list"></div>
+    </section>
+  </main>
+
+  <dialog id="form-timetable" class="modal">
+    <form id="timetable-form" method="dialog" class="modal__form">
+      <h3>Add class</h3>
+      <label>Day of week
+        <select name="day_of_week" required>
+          <option value="0">Sunday</option>
+          <option value="1">Monday</option>
+          <option value="2">Tuesday</option>
+          <option value="3">Wednesday</option>
+          <option value="4">Thursday</option>
+          <option value="5">Friday</option>
+          <option value="6">Saturday</option>
+        </select>
+      </label>
+      <div class="row">
+        <label>Start time
+          <input type="time" name="start_time" required />
+        </label>
+        <label>End time
+          <input type="time" name="end_time" required />
+        </label>
+      </div>
+      <label>Title
+        <input type="text" name="title" placeholder="e.g. Data Structures" required />
+      </label>
+      <label>Description
+        <textarea name="description" placeholder="Optional notes"></textarea>
+      </label>
+      <label>Location
+        <input type="text" name="location" placeholder="e.g. Room 201" />
+      </label>
+      <div class="modal__actions">
+        <button type="button" class="btn" data-close-form="timetable">Cancel</button>
+        <button type="submit" class="btn btn--primary">Save class</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="form-task" class="modal">
+    <form id="task-form" method="dialog" class="modal__form">
+      <h3>Add task</h3>
+      <label>Title
+        <input type="text" name="title" placeholder="e.g. Solve assignment 3" required />
+      </label>
+      <label>Description
+        <textarea name="description" placeholder="Optional details"></textarea>
+      </label>
+      <label>Due date &amp; time
+        <input type="datetime-local" name="due_at" required />
+      </label>
+      <label>Priority
+        <select name="priority" required>
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+      </label>
+      <div class="modal__actions">
+        <button type="button" class="btn" data-close-form="task">Cancel</button>
+        <button type="submit" class="btn btn--primary">Save task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="config.local.js"></script>
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
